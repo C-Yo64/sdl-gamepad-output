@@ -445,16 +445,16 @@ static void GamepadEvents() {
 					if (event.gsensor.sensor == SDL_SENSOR_GYRO) {
 						const float GYRO_SCALE = 57.2957795f * 16.0f;
 						ds4Report.Report.wGyroX = static_cast<SHORT>(event.gsensor.data[0] * GYRO_SCALE);
-						ds4Report.Report.wGyroY = static_cast<SHORT>(-event.gsensor.data[1] * GYRO_SCALE);
-						ds4Report.Report.wGyroZ = static_cast<SHORT>(-event.gsensor.data[2] * GYRO_SCALE);
+						ds4Report.Report.wGyroY = static_cast<SHORT>(event.gsensor.data[1] * GYRO_SCALE);
+						ds4Report.Report.wGyroZ = static_cast<SHORT>(event.gsensor.data[2] * GYRO_SCALE);
 						//std::cout << "Gyro: X=" << ds4Report.Report.wGyroX << ", Y=" << ds4Report.Report.wGyroY << ", Z=" << ds4Report.Report.wGyroZ << std::endl;
 						//std::cout << "SDL Gyro: X=" << event.gsensor.data[0] << ", Y=" << event.gsensor.data[1] << ", Z=" << event.gsensor.data[2] << std::endl;
 					}
 					else if (event.gsensor.sensor == SDL_SENSOR_ACCEL) {
 						const float ACCEL_SCALE = 8192.0f / 9.80665f;
 						ds4Report.Report.wAccelX = static_cast<SHORT>(event.gsensor.data[0] * ACCEL_SCALE);
-						ds4Report.Report.wAccelY = static_cast<SHORT>(-event.gsensor.data[1] * ACCEL_SCALE);
-						ds4Report.Report.wAccelZ = static_cast<SHORT>(-event.gsensor.data[2] * ACCEL_SCALE);
+						ds4Report.Report.wAccelY = static_cast<SHORT>(event.gsensor.data[1] * ACCEL_SCALE);
+						ds4Report.Report.wAccelZ = static_cast<SHORT>(event.gsensor.data[2] * ACCEL_SCALE);
 						//std::cout << "Accel: X=" << ds4Report.Report.wAccelX << ", Y=" << ds4Report.Report.wAccelY << ", Z=" << ds4Report.Report.wAccelZ << std::endl;
 						//std::cout << "SDL Accel: X=" << event.gsensor.data[0] << ", Y=" << event.gsensor.data[1] << ", Z=" << event.gsensor.data[2] << std::endl;
 					}
