@@ -24,6 +24,7 @@ SDL_Event event;
 bool running = false;
 
 int controllerType;
+int buttonLayout;
 
 PVIGEM_CLIENT client = nullptr;
 PVIGEM_TARGET xinputTarget = nullptr;
@@ -52,6 +53,9 @@ int main(int argc, char* argv[]) {
 	atexit(Exit);
 	std::cout << "Type 1 for XInput, 2 for DS4\n";
 	std::cin >> controllerType;
+
+	std::cout << "Type 1 for Xbox/PlayStation layout, 2 for Nintendo layout\n";
+	std::cin >> buttonLayout;
 
 	InitSDLGamepad();
 	GamepadEvents();
@@ -159,16 +163,36 @@ static void GamepadEvents() {
 					// Map SDL gamepad buttons to XInput buttons
 					switch (event.gbutton.button) {
 					case SDL_GAMEPAD_BUTTON_SOUTH:
-						xinputReport.wButtons |= XUSB_GAMEPAD_A;
+						if (buttonLayout == 1) {
+							xinputReport.wButtons |= XUSB_GAMEPAD_A;
+						}
+						else if (buttonLayout == 2) {
+							xinputReport.wButtons |= XUSB_GAMEPAD_B;
+						}
 						break;
 					case SDL_GAMEPAD_BUTTON_EAST:
-						xinputReport.wButtons |= XUSB_GAMEPAD_B;
+						if (buttonLayout == 1) {
+							xinputReport.wButtons |= XUSB_GAMEPAD_B;
+						}
+						else if (buttonLayout == 2) {
+							xinputReport.wButtons |= XUSB_GAMEPAD_A;
+						}
 						break;
 					case SDL_GAMEPAD_BUTTON_WEST:
-						xinputReport.wButtons |= XUSB_GAMEPAD_X;
+						if (buttonLayout == 1) {
+							xinputReport.wButtons |= XUSB_GAMEPAD_X;
+						}
+						else if (buttonLayout == 2) {
+							xinputReport.wButtons |= XUSB_GAMEPAD_Y;
+						}
 						break;
 					case SDL_GAMEPAD_BUTTON_NORTH:
-						xinputReport.wButtons |= XUSB_GAMEPAD_Y;
+						if (buttonLayout == 1) {
+							xinputReport.wButtons |= XUSB_GAMEPAD_Y;
+						}
+						else if (buttonLayout == 2) {
+							xinputReport.wButtons |= XUSB_GAMEPAD_X;
+						}
 						break;
 					case SDL_GAMEPAD_BUTTON_LEFT_SHOULDER:
 						xinputReport.wButtons |= XUSB_GAMEPAD_LEFT_SHOULDER;
@@ -214,16 +238,36 @@ static void GamepadEvents() {
 					// Map SDL gamepad buttons to DS4 buttons
 					switch (event.gbutton.button) {
 					case SDL_GAMEPAD_BUTTON_SOUTH:
-						ds4Report.Report.wButtons |= DS4_BUTTON_CROSS;
+						if (buttonLayout == 1) {
+							ds4Report.Report.wButtons |= DS4_BUTTON_CROSS;
+						}
+						else if (buttonLayout == 2) {
+							ds4Report.Report.wButtons |= DS4_BUTTON_CIRCLE;
+						}
 						break;
 					case SDL_GAMEPAD_BUTTON_EAST:
-						ds4Report.Report.wButtons |= DS4_BUTTON_CIRCLE;
+						if (buttonLayout == 1) {
+							ds4Report.Report.wButtons |= DS4_BUTTON_CIRCLE;
+						}
+						else if (buttonLayout == 2) {
+							ds4Report.Report.wButtons |= DS4_BUTTON_CROSS;
+						}
 						break;
 					case SDL_GAMEPAD_BUTTON_WEST:
-						ds4Report.Report.wButtons |= DS4_BUTTON_SQUARE;
+						if (buttonLayout == 1) {
+							ds4Report.Report.wButtons |= DS4_BUTTON_SQUARE;
+						}
+						else if (buttonLayout == 2) {
+							ds4Report.Report.wButtons |= DS4_BUTTON_TRIANGLE;
+						}
 						break;
 					case SDL_GAMEPAD_BUTTON_NORTH:
-						ds4Report.Report.wButtons |= DS4_BUTTON_TRIANGLE;
+						if (buttonLayout == 1) {
+							ds4Report.Report.wButtons |= DS4_BUTTON_TRIANGLE;
+						}
+						else if (buttonLayout == 2) {
+							ds4Report.Report.wButtons |= DS4_BUTTON_SQUARE;
+						}
 						break;
 					case SDL_GAMEPAD_BUTTON_LEFT_SHOULDER:
 						ds4Report.Report.wButtons |= DS4_BUTTON_SHOULDER_LEFT;
@@ -273,16 +317,36 @@ static void GamepadEvents() {
 					// Map SDL gamepad buttons to XInput buttons
 					switch (event.gbutton.button) {
 					case SDL_GAMEPAD_BUTTON_SOUTH:
-						xinputReport.wButtons &= ~XUSB_GAMEPAD_A;
+						if (buttonLayout == 1) {
+							xinputReport.wButtons &= ~XUSB_GAMEPAD_A;
+						}
+						else if (buttonLayout == 2) {
+							xinputReport.wButtons &= ~XUSB_GAMEPAD_B;
+						}
 						break;
 					case SDL_GAMEPAD_BUTTON_EAST:
-						xinputReport.wButtons &= ~XUSB_GAMEPAD_B;
+						if (buttonLayout == 1) {
+							xinputReport.wButtons &= ~XUSB_GAMEPAD_B;
+						}
+						else if (buttonLayout == 2) {
+							xinputReport.wButtons &= ~XUSB_GAMEPAD_A;
+						}
 						break;
 					case SDL_GAMEPAD_BUTTON_WEST:
-						xinputReport.wButtons &= ~XUSB_GAMEPAD_X;
+						if (buttonLayout == 1) {
+							xinputReport.wButtons &= ~XUSB_GAMEPAD_X;
+						}
+						else if (buttonLayout == 2) {
+							xinputReport.wButtons &= ~XUSB_GAMEPAD_Y;
+						}
 						break;
 					case SDL_GAMEPAD_BUTTON_NORTH:
-						xinputReport.wButtons &= ~XUSB_GAMEPAD_Y;
+						if (buttonLayout == 1) {
+							xinputReport.wButtons &= ~XUSB_GAMEPAD_Y;
+						}
+						else if (buttonLayout == 2) {
+							xinputReport.wButtons &= ~XUSB_GAMEPAD_X;
+						}
 						break;
 					case SDL_GAMEPAD_BUTTON_LEFT_SHOULDER:
 						xinputReport.wButtons &= ~XUSB_GAMEPAD_LEFT_SHOULDER;
@@ -328,16 +392,36 @@ static void GamepadEvents() {
 					// Map SDL gamepad buttons to DS4 buttons
 					switch (event.gbutton.button) {
 					case SDL_GAMEPAD_BUTTON_SOUTH:
-						ds4Report.Report.wButtons &= ~DS4_BUTTON_CROSS;
+						if (buttonLayout == 1) {
+							ds4Report.Report.wButtons &= ~DS4_BUTTON_CROSS;
+						}
+						else if (buttonLayout == 2) {
+							ds4Report.Report.wButtons &= ~DS4_BUTTON_CIRCLE;
+						}
 						break;
 					case SDL_GAMEPAD_BUTTON_EAST:
-						ds4Report.Report.wButtons &= ~DS4_BUTTON_CIRCLE;
+						if (buttonLayout == 1) {
+							ds4Report.Report.wButtons &= ~DS4_BUTTON_CIRCLE;
+						}
+						else if (buttonLayout == 2) {
+							ds4Report.Report.wButtons &= ~DS4_BUTTON_CROSS;
+						}
 						break;
 					case SDL_GAMEPAD_BUTTON_WEST:
-						ds4Report.Report.wButtons &= ~DS4_BUTTON_SQUARE;
+						if (buttonLayout == 1) {
+							ds4Report.Report.wButtons &= ~DS4_BUTTON_SQUARE;
+						}
+						else if (buttonLayout == 2) {
+							ds4Report.Report.wButtons &= ~DS4_BUTTON_TRIANGLE;
+						}
 						break;
 					case SDL_GAMEPAD_BUTTON_NORTH:
-						ds4Report.Report.wButtons &= ~DS4_BUTTON_TRIANGLE;
+						if (buttonLayout == 1) {
+							ds4Report.Report.wButtons &= ~DS4_BUTTON_TRIANGLE;
+						}
+						else if (buttonLayout == 2) {
+							ds4Report.Report.wButtons &= ~DS4_BUTTON_SQUARE;
+						}
 						break;
 					case SDL_GAMEPAD_BUTTON_LEFT_SHOULDER:
 						ds4Report.Report.wButtons &= ~DS4_BUTTON_SHOULDER_LEFT;
